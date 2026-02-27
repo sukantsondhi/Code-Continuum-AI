@@ -1,0 +1,254 @@
+{
+  "name": "codecontinuum-ai",
+  "displayName": "CodeContinuum AI",
+  "description": "Local-first AI workspace for long-term software development with Ollama, memory, and RAG.",
+  "version": "0.1.21",
+  "publisher": "codecontinuum",
+  "author": "Sukant Sondhi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/example/codecontinuum-ai"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "ollama",
+    "codecontinuum ai",
+    "memory",
+    "rag",
+    "coding assistant",
+    "multi-model"
+  ],
+  "icon": "media/icon.png",
+  "main": "out/src/extension.js",
+  "activationEvents": [
+    "onView:codeContinuumAI.chatView",
+    "onView:codeContinuumAI.modelsView",
+    "onView:codeContinuumAI.deviceView",
+    "onCommand:codeContinuumAI.chat",
+    "onCommand:codeContinuumAI.installOllama",
+    "onCommand:codeContinuumAI.startOllama",
+    "onCommand:codeContinuumAI.stopOllama",
+    "onCommand:codeContinuumAI.checkOllamaStatus",
+    "onCommand:codeContinuumAI.listInstalledModels",
+    "onCommand:codeContinuumAI.browseRecommendedModels",
+    "onCommand:codeContinuumAI.pullModel",
+    "onCommand:codeContinuumAI.removeModel",
+    "onCommand:codeContinuumAI.refreshDeviceProfile",
+    "onCommand:codeContinuumAI.explainSelection",
+    "onCommand:codeContinuumAI.refactorSelection",
+    "onCommand:codeContinuumAI.generateTestsForSelection",
+    "onCommand:codeContinuumAI.fixDiagnostics",
+    "onCommand:codeContinuumAI.createFileFromPrompt",
+    "onCommand:codeContinuumAI.applyPatch",
+    "onCommand:codeContinuumAI.initializeProjectMemory",
+    "onCommand:codeContinuumAI.openProjectMemory",
+    "onCommand:codeContinuumAI.updateMemoryNow",
+    "onCommand:codeContinuumAI.indexWorkspace",
+    "onCommand:codeContinuumAI.showRetrievedContext",
+    "onCommand:codeContinuumAI.openInfoPage"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeContinuumAI",
+          "title": "CodeContinuum AI",
+          "icon": "media/container.svg"
+        }
+      ]
+    },
+    "views": {
+      "codeContinuumAI": [
+        {
+          "id": "codeContinuumAI.chatView",
+          "name": "Chat",
+          "type": "webview"
+        },
+        {
+          "id": "codeContinuumAI.modelsView",
+          "name": "Models",
+          "type": "webview"
+        },
+        {
+          "id": "codeContinuumAI.deviceView",
+          "name": "Device Profile",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codeContinuumAI.installOllama",
+        "title": "CodeContinuum AI: Install Ollama (Windows)"
+      },
+      {
+        "command": "codeContinuumAI.startOllama",
+        "title": "CodeContinuum AI: Start Ollama"
+      },
+      {
+        "command": "codeContinuumAI.stopOllama",
+        "title": "CodeContinuum AI: Stop Ollama"
+      },
+      {
+        "command": "codeContinuumAI.checkOllamaStatus",
+        "title": "CodeContinuum AI: Check Ollama Status"
+      },
+      {
+        "command": "codeContinuumAI.listInstalledModels",
+        "title": "CodeContinuum AI: List Installed Models"
+      },
+      {
+        "command": "codeContinuumAI.browseRecommendedModels",
+        "title": "CodeContinuum AI: Browse/Download Recommended Models"
+      },
+      {
+        "command": "codeContinuumAI.pullModel",
+        "title": "CodeContinuum AI: Pull Model..."
+      },
+      {
+        "command": "codeContinuumAI.removeModel",
+        "title": "CodeContinuum AI: Remove Model..."
+      },
+      {
+        "command": "codeContinuumAI.refreshDeviceProfile",
+        "title": "CodeContinuum AI: Refresh Device Profile"
+      },
+      {
+        "command": "codeContinuumAI.chat",
+        "title": "CodeContinuum AI: Chat"
+      },
+      {
+        "command": "codeContinuumAI.explainSelection",
+        "title": "CodeContinuum AI: Explain Selection"
+      },
+      {
+        "command": "codeContinuumAI.refactorSelection",
+        "title": "CodeContinuum AI: Refactor Selection"
+      },
+      {
+        "command": "codeContinuumAI.generateTestsForSelection",
+        "title": "CodeContinuum AI: Generate Tests for Selection"
+      },
+      {
+        "command": "codeContinuumAI.fixDiagnostics",
+        "title": "CodeContinuum AI: Fix Diagnostics"
+      },
+      {
+        "command": "codeContinuumAI.createFileFromPrompt",
+        "title": "CodeContinuum AI: Create File from Prompt"
+      },
+      {
+        "command": "codeContinuumAI.applyPatch",
+        "title": "CodeContinuum AI: Apply Patch"
+      },
+      {
+        "command": "codeContinuumAI.initializeProjectMemory",
+        "title": "CodeContinuum AI: Initialize Project Memory"
+      },
+      {
+        "command": "codeContinuumAI.openProjectMemory",
+        "title": "CodeContinuum AI: Open Project Memory"
+      },
+      {
+        "command": "codeContinuumAI.updateMemoryNow",
+        "title": "CodeContinuum AI: Update Memory Now"
+      },
+      {
+        "command": "codeContinuumAI.indexWorkspace",
+        "title": "CodeContinuum AI: Index Workspace"
+      },
+      {
+        "command": "codeContinuumAI.showRetrievedContext",
+        "title": "CodeContinuum AI: Show Retrieved Context"
+      },
+      {
+        "command": "codeContinuumAI.openInfoPage",
+        "title": "CodeContinuum AI: Open Extension Info"
+      }
+    ],
+    "configuration": {
+      "title": "CodeContinuum AI",
+      "properties": {
+        "codeContinuumAI.ollamaHost": {
+          "type": "string",
+          "default": "127.0.0.1",
+          "description": "Ollama host."
+        },
+        "codeContinuumAI.ollamaPort": {
+          "type": "number",
+          "default": 11434,
+          "description": "Ollama port."
+        },
+        "codeContinuumAI.activeModel": {
+          "type": "string",
+          "default": "qwen2.5-coder:7b",
+          "description": "Active model for chat and edits."
+        },
+        "codeContinuumAI.embeddingModel": {
+          "type": "string",
+          "default": "nomic-embed-text",
+          "description": "Embedding model for RAG."
+        },
+        "codeContinuumAI.contextWindow": {
+          "type": "number",
+          "default": 4096,
+          "description": "Context window for generation."
+        },
+        "codeContinuumAI.maxRetrievedChunks": {
+          "type": "number",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 32,
+          "description": "Top-K chunks from RAG per request."
+        },
+        "codeContinuumAI.autoUpdateMemory": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-update memory after assistant replies."
+        },
+        "codeContinuumAI.safeMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Disable install/start/stop/pull/remove commands."
+        },
+        "codeContinuumAI.telemetryEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Telemetry toggle. Off by default."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "rimraf out dist coverage",
+    "build": "tsc -p ./tsconfig.json",
+    "watch": "tsc -p ./tsconfig.json --watch",
+    "lint": "eslint src test --ext .ts",
+    "test": "vitest run",
+    "package": "node ./scripts/package-vsix.cjs",
+    "package:clean": "rimraf artifacts/vsix/*.vsix",
+    "prepublishOnly": "npm run lint && npm run test && npm run build"
+  },
+  "dependencies": {
+    "diff": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/diff": "^5.2.3",
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.90.0",
+    "@typescript-eslint/eslint-plugin": "^8.18.1",
+    "@typescript-eslint/parser": "^8.18.1",
+    "@vscode/vsce": "^2.24.0",
+    "eslint": "^9.17.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

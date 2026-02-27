@@ -1,0 +1,16 @@
+.vscode/**
+.github/**
+src/**
+test/**
+dist/**
+tsconfig.json
+tsconfig.eslint.json
+eslint.config.cjs
+vitest.config.ts
+.codecontinuum-ai/**
+.project-ai/**
+docs/DEVELOPMENT.md
+.npmignore
+scripts/**
+!out/**
+out/test/**

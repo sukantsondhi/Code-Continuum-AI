@@ -1,0 +1,13 @@
+src/**
+test/**
+.vscode/**
+.github/**
+.codecontinuum-ai/**
+.project-ai/**
+coverage/**
+*.vsix
+tsconfig.json
+tsconfig.eslint.json
+eslint.config.cjs
+vitest.config.ts
+scripts/**

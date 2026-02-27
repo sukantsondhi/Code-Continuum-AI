@@ -1,0 +1,9 @@
+node_modules/
+.vscode-test/
+*.vsix
+coverage/
+.codecontinuum-ai/
+.project-ai/
+dist/
+out/
+artifacts/vsix/
